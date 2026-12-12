@@ -1,0 +1,15 @@
+<figure class="comp-anim" id="comp-anim">
+    <canvas width="800" height="450" role="img"
+            aria-label="Animation: one short scene per competition, showing what each task looks like."></canvas>
+    <figcaption class="comp-anim-caption" aria-live="polite">
+        <span class="comp-anim-name">Competitions in one minute</span>
+        <span class="comp-anim-text">One short scene per competition. Press Play.</span>
+    </figcaption>
+    <div class="comp-anim-controls">
+        <button type="button" class="comp-anim-prev" hidden>Previous</button>
+        <button type="button" class="comp-anim-play">Play</button>
+        <div class="comp-anim-track"><span class="comp-anim-bar"></span></div>
+        <span class="comp-anim-time">0:00 / 1:01</span>
+    </div>
+</figure>
+<script src="{{ '/assets/js/comps_anim.js' | prepend: site.baseurl }}" defer></script>

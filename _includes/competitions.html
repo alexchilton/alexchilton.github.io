@@ -1,0 +1,190 @@
+<div class="user-details-bis competitions">
+    <h1>Competitions</h1>
+    <p class="comp-intro">
+        Machine-learning competitions on <a href="https://www.kaggle.com/alexchilton" target="_blank">Kaggle</a>
+        and <a href="https://zindi.world/" target="_blank">Zindi</a>.
+        Scores and ranks are public-leaderboard reads from 12 December 2026; live competitions still move.
+        Open competitions on every platform are listed in my
+        <a href="https://alexchilton.github.io/ml-competitions/" target="_blank">ML competitions tracker</a>.
+    </p>
+
+    {% include comps_animation.html %}
+
+    <h2 class="comp-platform">Kaggle</h2>
+    <div class="comp-grid">
+
+        <div class="comp-card">
+            <h3><a href="https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra" target="_blank">CASMI 2026: Molecule ID from Mass Spectra</a></h3>
+            <p>A mass spectrometer breaks an unknown molecule into fragments and weighs them.
+                From those fragment masses, name the molecule: up to 25 ranked candidate structures, scored by mean reciprocal rank.</p>
+            <p><strong>Approach:</strong> rank a structure database with library spectrum matching, neural spectrum scorers and fragment checks, built on the strongest public pipelines one measured change at a time.</p>
+            <p><strong>Result:</strong> 0.532, rank 678 of 7,296 (competition closes 14 Dec 2026).</p>
+            <p class="comp-links">
+                <a href="https://www.kaggle.com/code/alexchilton/casmi26-lb-0-488-peaks-to-structures-network" target="_blank">Gold-medal notebook</a>
+                &middot; <a href="https://www.kaggle.com/code/alexchilton/casmi26-0-527-what-moved-the-board-79-arms" target="_blank">What moved the board: 79 arms</a>
+            </p>
+        </div>
+
+        <div class="comp-card">
+            <h3><a href="https://www.kaggle.com/competitions/google-verifiable-quantum-circuit-compilation" target="_blank">Google Quantum AI: Verifiable Quantum Circuit Compilation</a></h3>
+            <p>Compile three reversible-arithmetic quantum circuits as cheaply as possible.
+                Each circuit must pass its official verifier; the score is the geometric mean of reference cost over submitted cost.</p>
+            <p><strong>Approach:</strong> run every public circuit through the official verifiers under many random salts and ship, per task, the cheapest one that always passes.</p>
+            <p><strong>Result:</strong> 33.632, rank 259 of 4,656.</p>
+            <p class="comp-links">
+                <a href="https://www.kaggle.com/code/alexchilton/24-94-lb-verified-three-task-portfolio" target="_blank">Gold-medal notebook</a>
+                &middot; <a href="https://www.kaggle.com/code/alexchilton/33-63-lb-which-circuits-survive-private-salt" target="_blank">Which circuits survive private salt</a>
+            </p>
+        </div>
+
+        <div class="comp-card">
+            <h3><a href="https://www.kaggle.com/competitions/name-that-llm" target="_blank">Name That LLM</a></h3>
+            <p>Decide which of 18 frontier language models wrote a passage of 36 to 274 words.
+                The metric is balanced accuracy over the 18 models.</p>
+            <p><strong>Approach:</strong> LoRA classification heads on open LLM backbones with a pairwise verifier; the best score runs the strongest all-public pipeline, verified on our own account.</p>
+            <p><strong>Result:</strong> 0.734, rank 139 of 9,160.</p>
+            <p class="comp-links">
+                <a href="https://www.kaggle.com/code/alexchilton/name-that-llm-0-702-all-public-what-failed" target="_blank">Gold-medal notebook</a>
+                &middot; <a href="https://www.kaggle.com/code/alexchilton/name-that-llm-0-734-what-moved-the-board" target="_blank">What moved the board</a>
+            </p>
+        </div>
+
+        <div class="comp-card">
+            <h3><a href="https://www.kaggle.com/competitions/santa-2026" target="_blank">Santa 2026: The Elf Calculator</a></h3>
+            <p>Write the shortest programs that build 1,000 target numbers with + &minus; &times; &divide; on 48 registers.
+                The score is the total number of instructions; lower is better.</p>
+            <p><strong>Approach:</strong> a C++ backward beam search with a farthest-next-use register allocator, merged per puzzle with the best public programs.</p>
+            <p><strong>Result:</strong> 124,778 instructions, rank 543 of 5,536.</p>
+            <p class="comp-links">
+                <a href="https://www.kaggle.com/code/alexchilton/rudolph-the-red-nosed-register-allocator" target="_blank">Notebook: Rudolph the Red-Nosed Register Allocator</a>
+            </p>
+        </div>
+
+        <div class="comp-card">
+            <h3><a href="https://www.kaggle.com/competitions/squares-in-squares" target="_blank">Squares in Squares</a></h3>
+            <p>For every n from 1 to 1,000, pack n unit squares into the smallest possible square box.
+                Every packing is certified: no overlaps, everything inside the box.</p>
+            <p><strong>Approach:</strong> merge and certify every known packing, then improve it with a fault-line gadget dynamic program and basin hopping.</p>
+            <p><strong>Result:</strong> 22.07486, rank 230 of 3,027.</p>
+            <p class="comp-links">
+                <a href="https://www.kaggle.com/code/alexchilton/squares-101-the-starter-kit-30-500-downloads" target="_blank">Squares 101 starter kit</a>
+                &middot; <a href="https://www.kaggle.com/code/alexchilton/fault-line-dp-basin-hopping-lb-22-2620" target="_blank">Fault-line DP notebook</a>
+            </p>
+        </div>
+
+        <div class="comp-card">
+            <h3><a href="https://www.kaggle.com/competitions/generalist-gaming-agent" target="_blank">Generalist Gaming Agent</a></h3>
+            <p>One offline agent plays 32 browser games it has never seen, from screenshots, with mouse and keyboard, in real time.
+                Each game is scored between doing nothing and a human baseline.</p>
+            <p><strong>Approach:</strong> a two-tier vision-language agent: a slow coach model plans, a fast actor turns each screenshot into inputs.</p>
+            <p><strong>Result:</strong> 0.407, rank 110 of 2,441 (our own agent alone: 0.377).</p>
+            <p class="comp-links">
+                <a href="https://www.kaggle.com/code/alexchilton/gga-0-369-failure-notes-two-frames-measured" target="_blank">Notebook: failure notes, measured</a>
+            </p>
+        </div>
+
+        <div class="comp-card">
+            <h3><a href="https://www.kaggle.com/competitions/neurips-2026-smart-buildings" target="_blank">NeurIPS 2026 Smart Buildings</a></h3>
+            <p>Control the heating, ventilation and air conditioning of an unseen office building every 5 minutes for 30 days.
+                The reward mixes comfort, energy and carbon.</p>
+            <p><strong>Approach:</strong> reinforcement learning (PPO) as a residual on a hand-written controller, tested on buildings it never trained on.</p>
+            <p><strong>Result:</strong> rank 765 of 994.</p>
+            <p class="comp-links">
+                <a href="https://www.kaggle.com/code/alexchilton/yes-rl-can-run-a-building-residual-ppo" target="_blank">Notebook: Yes, RL can run a building</a>
+            </p>
+        </div>
+
+        <div class="comp-card">
+            <h3><a href="https://www.kaggle.com/competitions/playground-series-s6e12" target="_blank">Playground Series S6 (tabular)</a></h3>
+            <p>Monthly tabular prediction problems, for example credit-card fraud (S6E11) and employee attrition (S6E12), scored by ROC AUC.</p>
+            <p><strong>Approach:</strong> shallow gradient-boosted trees, in-fold target encoding and a logistic stack over out-of-fold predictions.</p>
+            <p><strong>Result:</strong> S6E11 final rank 898 of 3,768; S6E12 0.83877, rank 364 of 1,522 (running).</p>
+            <p class="comp-links">
+                <a href="https://www.kaggle.com/code/alexchilton/credit-card-fraud-lb-0-9550-shallow-tree-stack" target="_blank">S6E11 notebook</a>
+                &middot; <a href="https://www.kaggle.com/code/alexchilton/s6e12-attrition-public-oof-stack-lb-0-83877" target="_blank">S6E12 notebook</a>
+            </p>
+        </div>
+
+        <div class="comp-card">
+            <h3><a href="https://www.kaggle.com/competitions/kaggriculture" target="_blank">Kaggriculture</a></h3>
+            <p>A two-player farming simulation over 720 turns; the player with the most money in the bank wins.
+                The leaderboard is an Elo rating from games between submitted agents.</p>
+            <p><strong>Approach:</strong> nine approaches measured head to head (day planner, search, behaviour cloning, DAgger, PPO); the shipped agent replays recorded strong openings, switched by two signals read from the live board.</p>
+            <p><strong>Result:</strong> rank 2,297 of 10,148.</p>
+            <p class="comp-links">
+                <a href="https://github.com/alexchilton/kaggriculture" target="_blank">Repository</a>
+            </p>
+        </div>
+
+        <div class="comp-card">
+            <h3><a href="https://www.kaggle.com/competitions/orbit-wars" target="_blank">Orbit Wars</a></h3>
+            <p>A multi-player strategy game: send fleets between orbiting planets; the player with the most ships at the end wins.</p>
+            <p><strong>Approach:</strong> PPO self-play with a graph neural network policy, plus behaviour cloning and offline RL.</p>
+            <p><strong>Result:</strong> rank 2,221 of 4,729.</p>
+            <p class="comp-links">
+                <a href="https://github.com/alexchilton/orbit-wars-archive" target="_blank">Repository</a>
+            </p>
+        </div>
+    </div>
+
+    <h2 class="comp-platform">Zindi</h2>
+    <div class="comp-grid">
+
+        <div class="comp-card">
+            <h3><a href="https://zindi.world/competitions/frugal-tonal-asr-challenge-for-fongbe" target="_blank">Fongbe Tonal ASR</a></h3>
+            <p>Transcribe speech in Fongbe, a tonal language of Benin, with the tones marked.
+                The score is a weighted syllable error rate; lower is better.</p>
+            <p><strong>Approach:</strong> an ensemble of eight fine-tuned wav2vec-BERT 2.0 CTC models with pseudo-labels and n-gram language-model decoding.</p>
+            <p><strong>Result:</strong> 0.07115, rank 51 of 394 (11 Dec 2026).</p>
+        </div>
+
+        <div class="comp-card">
+            <h3><a href="https://zindi.world/competitions/french-embassy-underwater-vessel-noise-challenge" target="_blank">Underwater Vessel Noise</a></h3>
+            <p>Hydrophones at ten South African sites record minute-by-minute band levels.
+                Estimate which share of the sound energy comes from an added vessel passage.</p>
+            <p><strong>Approach:</strong> CNN and CRNN models on third-octave band spectrograms, averaged over seeds and blended.</p>
+            <p><strong>Result:</strong> 0.90998, rank 80 of 950 (11 Dec 2026).</p>
+        </div>
+
+        <div class="comp-card">
+            <h3><a href="https://zindi.world/competitions/hotosm-african-highway-segmentation" target="_blank">HOTOSM African Highway Segmentation</a></h3>
+            <p>Trace road centrelines in aerial image tiles from African regions the model has not seen.
+                The score combines line F1, path lengths (APLS) and network topology.</p>
+            <p><strong>Approach:</strong> an ensemble of segmentation networks (including ConvNeXt-Tiny and EfficientNet-B3), averaged over seeds.</p>
+            <p><strong>Result:</strong> 0.57684, rank 128 of 437 (11 Dec 2026).</p>
+        </div>
+
+        <div class="comp-card">
+            <h3><a href="https://zindi.world/competitions/GenAI-for-Good-Challenge" target="_blank">GenAI for Good: Cities Edition</a></h3>
+            <p>Answer 600 questions about city data (spreadsheets, PDFs, maps, transit feeds) with evidence, using a small open model.</p>
+            <p><strong>Approach:</strong> Python computes every fact from the source files; a small local model only writes the answer. Team entry.</p>
+            <p><strong>Result:</strong> 0.6347, rank 106 of 301 (11 Dec 2026).</p>
+            <p class="comp-links">
+                <a href="https://github.com/alexchilton/genai4good" target="_blank">Repository</a>
+            </p>
+        </div>
+
+        <div class="comp-card">
+            <h3><a href="https://zindi.world/competitions/telcoretrieve-challenge-unlocking-telco-knowledge" target="_blank">TelcoRetrieve</a></h3>
+            <p>Answer telecom-standards questions with a fixed retrieval pipeline and model.
+                The score is 70% accuracy and 30% prompt-token efficiency.</p>
+            <p><strong>Approach:</strong> retrieval and prompt design that keep accuracy high with short prompts.</p>
+            <p><strong>Result:</strong> 0.9132 (95% accuracy), rank 88 of 353 (11 Dec 2026).</p>
+        </div>
+
+        <div class="comp-card">
+            <h3><a href="https://zindi.world/competitions/amd-global-physical-ai-safety-challenge" target="_blank">AMD Physical AI Behavioural Safety</a></h3>
+            <p>A legged robot moves near a person in a simulated scene.
+                Predict the chance of contact within 1, 2 and 3 seconds under three commands: continue, slow down, stop.</p>
+            <p><strong>Approach:</strong> CNN and GRU models trained on 335,000 self-generated simulator episodes, mixed with per-target weights.</p>
+            <p><strong>Result:</strong> 0.8742.</p>
+        </div>
+
+        <div class="comp-card">
+            <h3><a href="https://zindi.world/competitions/ai-agents-for-ran-challenge" target="_blank">AI Agents for RAN</a></h3>
+            <p>An agent built on Qwen3.6-35B-A3B solves radio-network engineering tasks (faults, coverage, energy) by running a network simulator with a limited number of simulations.</p>
+            <p><strong>Approach:</strong> a tool-using agent that plans its experiments, checks the requested KPI and verifies its answer before it submits.</p>
+            <p><strong>Result:</strong> 0.8 on the stage-1 public board.</p>
+        </div>
+    </div>
+</div>
